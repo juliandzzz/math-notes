@@ -1,0 +1,7 @@
+#import "/notes/common/template.typ": part-opening
+
+#part-opening([Motivation])
+
+The Core chapters of Part XI ground random variables, stochastic processes, and statistical inference in Kolmogorov's measure-theoretic framework, yet modern probability, data science, and statistical physics rely on structures far beyond classical limit theorems. Rare-event asymptotics and long-time dynamics require ergodic theory and large deviations; high-dimensional inference and random-matrix spectra demand non-asymptotic concentration and free probability; compositional and geometric views of statistical models call for Markov categories and information geometry; and critical scaling limits and quantum fields require Malliavin calculus, SLE, singular SPDEs, renormalization, and rigorous statistical mechanics.
+
+These nine Extended Notes trace that frontier across pure and applied probability. Notes 1--4 develop ergodic theory, large deviations, and stochastic fields, categorical probability via the Giry monad and Markov categories, information theory and Fisher--Rao information geometry, and high-dimensional probability with random matrices; Notes 5--6 treat constructive Euclidean QFT, renormalization, and supergeometry/BRST alongside free probability, Weingarten calculus, tensor networks, and quantum error correction; and Notes 7--9 develop Schramm--Loewner evolution and singular SPDEs, continuous-time stochastic and Malliavin calculus, and rigorous statistical mechanics, phase transitions, and conformal field theory.
