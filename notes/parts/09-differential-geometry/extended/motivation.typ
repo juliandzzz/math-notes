@@ -1,0 +1,7 @@
+#import "/notes/common/template.typ": part-opening
+
+#part-opening([Motivation])
+
+Part IX's Core chapters construct smooth manifolds, Lie groups, differential forms, connections, Riemannian curvature, and de Rham cohomology, yet global geometry and theoretical physics quickly demand stronger theorems and richer structures. Local curvature does not control global topology without completeness and comparison theorems; physical phase spaces, spacetimes, and gauge theories require symplectic, K#("\u{00E4}")hler, Lorentzian, spin, and principal-bundle geometry; and modern mathematical physics links elliptic differential operators, quantization, moduli spaces, and gravitational horizons into a single geometric ecosystem.
+
+These ten Extended Notes carry differential geometry across that entire spectrum. Notes 1--4 develop compact Lie-group representations, geodesic completeness and Hopf--Rinow, global curvature comparison theorems, and symplectic, complex, and K#("\u{00E4}")hler structures; Notes 5--7 treat Lorentzian spin geometry and Dirac operators, symplectic reduction and Yang--Mills gauge geometry with Chern--Weil theory, and elliptic complexes, Hodge theory, the Atiyah--Singer index theorem, instantons, and Wigner's classification; and Notes 8--10 advance to BV/$L_infinity$ quantization, Morse--Floer theory, moduli spaces, mirror symmetry, and geometric flows, and mathematical general relativity with black holes and holographic entanglement.
