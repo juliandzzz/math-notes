@@ -1,0 +1,10 @@
+Binary64 sum grouping: left=1.0, right=0.0
+Quadratic small root: direct=0.0e+00, stable=-1.0e-16, product=1.0
+Forward difference h=1/2: value=5/2, exact error=1/2
+Forward difference h=1/4: value=9/4, exact error=1/4
+Forward difference h=1/8: value=17/8, exact error=1/8
+Centered difference for x²: value=2
+Simpson integral of x³ on [0,1]: 1/4
+Heat FTCS step (mu=1/4): 1/2, 1/4, 0
+FTCS Nyquist amplification (mu=3/4): -2
+Explicit Euler y'=-1000y, h=0.003: amplification=-2.0, exact=0.04978706837
