@@ -1,0 +1,7 @@
+#import "/notes/common/template.typ": part-opening
+
+#part-opening([Motivation])
+
+Part XVI's Core chapters establish the foundational models and theorems of theoretical computer science---automata, circuits, time and space hierarchies, NP-completeness, derandomization, interactive proofs and PCP, approximation, basic cryptography, and quantum algorithms---yet the modern mathematical frontier of TCS lives where computation fuses directly with harmonic analysis, algebra, probability, geometry, and game theory. Proving sharp lower bounds, understanding why classical circuit barriers block progress, designing optimal codes, learning algorithms, and post-quantum or succinct cryptographic protocols, and pinning down fine-grained or quantum complexity all require specialized mathematical engines.
+
+These ten Extended Notes develop that graduate-level mathematical TCS landscape. Notes 1--4 build Boolean Fourier analysis, error-correcting codes and Shannon channel coding, communication and query complexity, and computational learning theory; Notes 5--7 treat circuit lower bounds, complexity barriers, and algebraic/proof complexity, algorithmic game theory and total search ($"TFNP"$/$"PPAD"$), and lattice-based cryptography via the geometry of numbers; and Notes 8--10 advance to quantum information theory, quantum error correction, and Hamiltonian complexity, modern pairing-based cryptography, SNARKs/STARKs, and multiparty computation, and fine-grained complexity, electrical flows, and online learning.

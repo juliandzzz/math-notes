@@ -1,0 +1,21 @@
+#import "/notes/common/template.typ": part-opening
+#import "/notes/common/references.typ": part-ref
+#part-opening([Reading Map]) <tcs-reading-map>
+
+Part III established *computability*---the sharp boundary between what algorithms can compute in principle and what no Turing machine can decide regardless of time or memory. Part XVI moves from *decidability* to *efficiency*, *randomness*, *interaction*, *secrecy*, and *physical models of computation*, developing the core curriculum of Theoretical Computer Science from finite automata and Boolean circuits through Cook--Levin, space complexity, pseudorandomness, interactive proofs, PCP, approximation, cryptography, and quantum computation.
+
+#heading(level: 2, numbering: none, outlined: false)[Route through the chapters]
+
+- *Chapter 1: Finite Automata and Formal Languages.* Regular languages, deterministic and nondeterministic finite automata, subset construction, Myhill--Nerode minimization, the pumping lemma, context-free grammars, and the Chomsky hierarchy below Part III's Turing machines.
+- *Chapter 2: Boolean Circuits and Non-Uniform Computation.* Finite computation as directed acyclic gate graphs, universality, Shannon's counting lower bound ($Omega(2^n / n)$), machine-to-circuit simulation, $"P/poly"$, the Karp--Lipton theorem, and parallel depth classes $"NC"$ and $"AC"^0$.
+- *Chapter 3: Time Complexity, P, NP, and Cook--Levin.* Time-constructible bounds, the Time Hierarchy Theorem, $"P"$, $"NP"$, $"coNP"$, search-to-decision self-reducibility, polynomial-time Karp reductions, the Cook--Levin theorem, classic $"NP"$-completeness reductions, and Ladner's theorem.
+- *Chapter 4: Space Complexity, the Polynomial Hierarchy, and Counting.* $"L"$, $"NL"$, $"PSPACE"$, configuration graphs, Savitch's theorem, Immerman--Szelepcs#("\u{00E9}")nyi ($"NL" = "coNL"$), $"TQBF"$ completeness, the Polynomial Hierarchy $"PH"$, and counting complexity $"#P"$.
+- *Chapter 5: Randomized Computation and Derandomization.* $"BPP"$, $"RP"$, $"ZPP"$, Chernoff amplification, Adleman ($"BPP" subset.eq "P/poly"$), Sipser--G#("\u{00E1}")cs--Lautemann ($"BPP" subset.eq Sigma_2^p inter Pi_2^p$), Schwartz--Zippel polynomial identity testing, expander random-walk sampling, and Nisan--Wigderson hardness versus randomness.
+- *Chapter 6: Interactive Proofs, Zero Knowledge, and the PCP Theorem.* Interactive proofs $"IP"$, the sum-check protocol, Shamir's theorem ($"IP" = "PSPACE"$), Arthur--Merlin protocols, zero-knowledge simulation, the PCP theorem and Dinur's gap amplification, and hardness of approximation.
+- *Chapter 7: Algorithms Beyond Worst-Case P.* Approximation algorithms (primal-dual, LP rounding, Goemans--Williamson SDP rounding, FPTAS), parameterized complexity ($"FPT"$, kernels, Courcelle's theorem, $W[1]$), online competitive analysis and multiplicative weights, and streaming sketches.
+- *Chapter 8: Foundations of Modern Cryptography.* Negligible functions, computational indistinguishability, one-way functions, the Goldreich--Levin hardcore predicate, PRGs, PRFs, semantic security, commitments, trapdoor permutations, and lattice-based LWE.
+- *Chapter 9: Quantum Computation.* Finite-dimensional quantum states, unitary circuits, no-cloning, $"BQP" subset.eq "PSPACE"$, Deutsch--Jozsa, Simon's algorithm, QFT and Shor's period-finding/factoring algorithm, and Grover's search with the BBBV query lower bound.
+
+#heading(level: 2, numbering: none, outlined: false)[Prerequisites and interfaces]
+
+Part XVI sits at the apex of the book's dependency DAG and draws freely on earlier Core Parts without rebuilding them: Part I (formal syntax and MSO logic), Part III (#part-ref(<ch05>, [Turing machines, Church--Turing, and diagonalization])), Part IV (linear algebra, finite fields, polynomials, and eigenvalues), Part XI (#part-ref(<ps-u1-unit>, [probability and concentration]) and #part-ref(<p11-note-info-geom>, [entropy and information theory])), Part XII (#part-ref(<dm-s-chapter>, [spectral graph theory and expanders]) and #part-ref(<dm-tw-chapter>, [treewidth])), and Part XIV (#part-ref(<oc-unit-linear-programming>, [LP duality]) and #part-ref(<p14-note-conic-sdp>, [SDP relaxations])). Bibliographic provenance is recorded in `textbook/part16/SOURCES.md`.
