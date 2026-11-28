@@ -1,0 +1,7 @@
+#import "/notes/common/template.typ": part-opening
+
+#part-opening([Motivation])
+
+The Core chapters of Part VIII introduce ODE flows, bifurcations, variational principles, and the classical elliptic, parabolic, and hyperbolic PDE prototypes, yet solving concrete physical and geometric equations soon confronts deeper analytic obstructions. Free-space kernels fail to encode boundary conditions without Green functions and evolution semigroups; hyperbolic and nonlinear equations lose smoothness through shock formation or oscillatory dispersion; long-time Hamiltonian dynamics splits between chaotic instability and KAM persistence; and modern mathematical physics requires variational critical-point theory, integrable hierarchies, Lorentzian quantum field theory, and rigorous fluid dynamics.
+
+These nine Extended Notes build the specialized machinery to confront those phenomena. Notes 1--4 advance linear and nonlinear PDE through fundamental solutions and Green functions, resolvents and evolution semigroups, coercive energy estimates and weak hyperbolic formulations, and nonlinear hyperbolic and dispersive methods; Notes 5--7 develop hyperbolic dynamics, chaos, and KAM theory, direct variational and critical-point methods, and classical and quantum integrable systems; and Notes 8--9 apply distributional, operator-algebraic, and energy frameworks to Lorentzian and algebraic QFT with quantum anomalies and to mathematical fluid dynamics (Euler, Navier--Stokes, convex integration, and Arnold geometry).
