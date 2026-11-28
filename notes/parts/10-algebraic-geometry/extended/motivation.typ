@@ -1,0 +1,7 @@
+#import "/notes/common/template.typ": part-opening
+
+#part-opening([Motivation])
+
+Part X's Core chapters build commutative algebra, affine and glued schemes, classical projective varieties, and the ideal and valuation theory of number fields, yet both algebraic geometry and arithmetic number theory quickly outgrow point-set constructions. Forming families and base changes requires scheme-theoretic fiber products, quasicoherent sheaves, and $op("Proj")$; unifying Galois groups and covering spaces calls for Grothendieck's #("\u{00E9}")tale formalism; understanding prime distribution and rational points requires $L$-functions, elliptic curves, modular forms, and class field theory; and computing global invariants of varieties over arbitrary fields demands sheaf and #("\u{00E9}")tale cohomology.
+
+These seven Extended Notes develop both halves of that modern arithmetic-geometric synthesis. Notes 1--2 construct scheme-theoretic fiber products, quasicoherent sheaves, $op("Proj")$, and Grothendieck's Galois theory; Notes 3--4 develop analytic number theory, Dirichlet $L$-functions, the Prime Number Theorem, elliptic curves, modular forms, and the Mordell--Weil theorem; Note 5 explores twistor geometry, positive geometry, and Feynman integrals; Note 6 builds sheaf cohomology, Serre duality, Riemann--Roch, and #("\u{00E9}")tale cohomology; and Note 7 introduces adeles, class field theory, and the Langlands program.
