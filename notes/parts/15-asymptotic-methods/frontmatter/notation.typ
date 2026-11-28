@@ -1,0 +1,8 @@
+#import "/notes/common/template.typ": part-opening
+#part-opening([Notation and Conventions]) <am15-notation>
+
+Throughout, $epsilon ->0^+$ is the default singular limit unless another limit is specified. A statement involving an additional variable $x$ is pointwise in $x$ unless it explicitly says uniformly on a set $K$; compact-uniform statements mean the supremum of the normalized remainder over $K$ tends to zero. Bounds are understood for sufficiently small positive $epsilon$, with constants independent of $epsilon$ and of any variable declared uniform.
+
+The symbols $f=O(g)$ and $f=o(g)$ refer to the limit under discussion and require $g$ to be nonzero on the relevant punctured range. The relation $f tilde.op g$ means $f/g->1$ when the quotient is defined. A Poincar#("\u{00E9}") expansion is always interpreted by its remainder after finite truncation, not by convergence of the infinite formal series; the exact convention is stated in Chapter 1. Uniform versions specify the set on which the supremum estimate holds.
+
+The notation $a lt.double b$ is used only as a typographic synonym for $a=o(b)$, not as a claim about an unspecified order relation. In oscillatory integrals, $lambda ->+infinity$ denotes the large phase parameter; in semiclassical examples, $h->0^+$ is the small parameter and the phase/action is real unless complex contour deformation is explicitly stated. Constants in $O(dot.c)$ may depend on fixed coefficients, domains, and smoothness bounds, but not on the limiting parameter or variables over which uniformity is asserted.
