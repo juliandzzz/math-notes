@@ -153,10 +153,9 @@
   },
 )
 
-// A Part's Extended division: the division banner, the Extended reading map and
-// notation when the Part has one, then one page per note, then the answers when
-// the Part has some. Parts IX, X and XIII open the division with the banner
-// alone, exactly as their extended() does.
+// A Part's Extended division: the division banner, the Extended overview
+// (motivation, reading map, and notation when the Part has one), then one page
+// per note, then the answers when the Part has some.
 #let extended-pages(part) = {
   let pages = ()
   if part.extended.len() == 0 {
@@ -245,6 +244,7 @@
       "core/solution/08-proof-systems.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
       "extended/notation.typ",
     ),
@@ -289,6 +289,7 @@
       "core/solution/ch06-lean.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
       "extended/notation.typ",
     ),
@@ -332,6 +333,7 @@
       "core/solution/ch06-lean.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
       "extended/notation.typ",
     ),
@@ -374,6 +376,7 @@
       "core/solution/ch06-representation.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
       "extended/notation.typ",
     ),
@@ -415,6 +418,7 @@
       "core/solution/ch05-homological-algebra.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
       "extended/notation.typ",
     ),
@@ -462,6 +466,7 @@
       "core/solution/ch09-lp-radon-nikodym.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
     ),
     extended: (
@@ -509,6 +514,7 @@
       "core/solution/ch06-distributions-and-sobolev.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
     ),
     extended: (
@@ -549,6 +555,7 @@
       "core/solution/ch04-pde.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
     ),
     extended: (
@@ -601,7 +608,11 @@
       "core/solution/ch07-de-rham.typ",
       "core/solution/ch09-connections-synthesis.typ",
     ),
-    extended_overview: ("extended/reading-map.typ",),
+    extended_overview: (
+      "extended/motivation.typ",
+      "extended/reading-map.typ",
+      "extended/notation.typ",
+    ),
     extended: (
       "extended/ch06-lie-representations.typ",
       "extended/ch01-geodesic-completeness.typ",
@@ -667,7 +678,10 @@
       "core/solution/ant-ch04-prime-splitting.typ",
       "core/solution/ant-ch05-class-groups-units.typ",
     ),
-    extended_overview: ("extended/reading-map.typ",),
+    extended_overview: (
+      "extended/motivation.typ",
+      "extended/reading-map.typ",
+    ),
     extended: (
       "extended/ch01-scheme-constructions.typ",
       "extended/ch02-grothendieck-galois.typ",
@@ -701,6 +715,7 @@
       "core/solution/ch03-mathematical-statistics.typ",
     ),
     extended_overview: (
+      "extended/motivation.typ",
       "extended/reading-map.typ",
       "extended/notation.typ",
     ),
@@ -758,7 +773,10 @@
       "core/solution/ch11-symmetry-breaking.typ",
       "core/solution/ch12-locality-lower-bounds.typ",
     ),
-    extended_overview: ("extended/reading-map.typ",),
+    extended_overview: (
+      "extended/motivation.typ",
+      "extended/reading-map.typ",
+    ),
     extended: (
       "extended/ch01-species-and-matroids.typ",
       "extended/ch02-additive-combinatorics.typ",
@@ -800,7 +818,11 @@
       "core/solution/ch08-odes.typ",
       "core/solution/ch09-pdes.typ",
     ),
-    extended_overview: ("extended/reading-map.typ",),
+    extended_overview: (
+      "extended/motivation.typ",
+      "extended/reading-map.typ",
+      "extended/notation.typ",
+    ),
     extended: (
       "extended/ch01-computational-physics.typ",
       "extended/ch02-finite-element-exterior-calculus.typ",
@@ -841,7 +863,10 @@
       "core/solution/ch07-dynamic-programming.typ",
       "core/solution/ch08-pontryagin-hjb.typ",
     ),
-    extended_overview: ("extended/reading-map.typ",),
+    extended_overview: (
+      "extended/motivation.typ",
+      "extended/reading-map.typ",
+    ),
     extended: (
       "extended/ch01-categorical-geometric-optimization.typ",
       "extended/ch02-optimal-transport-wasserstein.typ",
@@ -876,7 +901,10 @@
       "core/solution/ch05-multiple-scales-averaging.typ",
       "core/solution/ch06-wkb-turning-points.typ",
     ),
-    extended_overview: ("extended/reading-map.typ",),
+    extended_overview: (
+      "extended/motivation.typ",
+      "extended/reading-map.typ",
+    ),
     extended: (
       "extended/ch01-borel-resurgence.typ",
       "extended/ch02-geometric-singular-perturbation-homogenization.typ",
@@ -916,7 +944,10 @@
       "core/solution/ch08-cryptography.typ",
       "core/solution/ch09-quantum-computation.typ",
     ),
-    extended_overview: ("extended/reading-map.typ",),
+    extended_overview: (
+      "extended/motivation.typ",
+      "extended/reading-map.typ",
+    ),
     extended: (
       "extended/ch01-boolean-fourier.typ",
       "extended/ch02-coding-theory.typ",

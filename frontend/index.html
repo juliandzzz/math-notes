@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Mathematics Notes, an English mathematics textbook with a Lean 4 companion." />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // FOUC prevention only. The real theme controller lives in src/lib/theme.ts.
+      (() => {
+        try {
+          const stored = localStorage.getItem("color-scheme");
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (stored === "light" || stored === "dark") {
+            meta.content = stored;
+            document.documentElement.dataset.theme = stored;
+          } else {
+            document.documentElement.dataset.theme = "system";
+          }
+        } catch {
+          document.documentElement.dataset.theme = "system";
+        }
+      })();
+    </script>
+    <meta name="theme-color" content="#fdfcf9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- No third-party stylesheet: the body and math faces are self-hosted and the mono
+         face falls back to the platform stack, so first paint never waits on another origin. -->
+    <link rel="stylesheet" href="/typst.css" />
+    <title>Mathematics Notes</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@import "./styles/tokens.css";
+@import "./styles/chrome.css";
+@import "./styles/reader.css";
+@import "./styles/math.css";
+@import "./styles/environments.css";
+@import "./styles/navigation.css";
+@import "./styles/lean.css";
+@import "./styles/hovercard.css";
+@import "./styles/search.css";
+@import "./styles/drawers.css";
+@import "./styles/pages.css";
+@import "./styles/graph.css";
+@import "./styles/lean-module.css";
+@import "./styles/states.css";
+@import "./styles/motion.css";
+
+/* Documentation prose must not contribute utility classes to the bundle. */
+@source not "../README.md";

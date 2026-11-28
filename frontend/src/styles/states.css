@@ -1,0 +1,113 @@
+/* ------------------------------------------------------------------ */
+/* Empty and loading states                                            */
+/* ------------------------------------------------------------------ */
+
+.state-block {
+  display: grid;
+  place-items: center;
+  gap: 0.7rem;
+  padding: clamp(2rem, 8vw, 5rem) 1.25rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.state-block h2 {
+  color: var(--ink);
+  font-family: var(--type-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.state-block p {
+  max-inline-size: 28rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.skeleton {
+  border-radius: 0.4rem;
+  background: var(--surface-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 0.9s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.route-progress {
+  position: fixed;
+  inset-block-start: var(--header-h);
+  inset-inline: 0;
+  z-index: 45;
+  block-size: 2px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+
+.route-progress::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 35%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-progress::after {
+    animation: route-progress-slide 1.05s var(--motion-standard) infinite;
+  }
+}
+
+@keyframes route-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container reader (width < 36rem) {
+  .reading-surface {
+    line-height: 1.64;
+  }
+
+  .reading-surface table {
+    font-size: 0.82em;
+  }
+
+  .reading-surface :is(th, td) {
+    padding-inline: 0.38em;
+  }
+}
+
+@media (hover: none) {
+  .reading-surface .env-anchor {
+    opacity: 0.6;
+  }
+}
+
+@media print {
+  .reading-surface > * {
+    content-visibility: visible;
+  }
+}

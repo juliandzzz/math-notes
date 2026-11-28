@@ -1,0 +1,184 @@
+/* ------------------------------------------------------------------ */
+/* Self-hosted New Computer Modern Book + Math (TeX Live 2026)        */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "New Computer Modern Book";
+  src: url("../assets/fonts/NewCM10-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Computer Modern Book";
+  src: url("../assets/fonts/NewCM10-BookItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Computer Modern Book";
+  src: url("../assets/fonts/NewCM10-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Computer Modern Book";
+  src: url("../assets/fonts/NewCM10-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* The palette is driven by color-scheme, so the OS preference and the */
+/* three-state theme menu (which rewrites the meta tag) share one source. */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light dark;
+
+  --canvas: light-dark(#fdfcf9, #0f1218);
+  --surface: light-dark(#fffefa, #151a22);
+  --surface-2: light-dark(#f6f3ec, #1a202a);
+  --surface-3: light-dark(#efebe1, #202734);
+  --ink: light-dark(#1a1d23, #e6e9ef);
+  --ink-soft: light-dark(#454b57, #b4bcc9);
+  --ink-muted: light-dark(#646b79, #8a94a5);
+  --line: light-dark(#e4dfd3, #29313d);
+  --line-strong: light-dark(#cec7b6, #3a4454);
+  --accent: light-dark(#2f4a6d, #7aa2f7);
+  --accent-strong: light-dark(#1e3550, #a3c0ff);
+  --accent-soft: light-dark(#eaeff7, #1a2943);
+  --accent-ring: light-dark(rgb(47 74 109 / 0.22), rgb(122 162 247 / 0.28));
+  --ok: light-dark(#2f7d5c, #6fcf97);
+  --ok-soft: light-dark(#e7f3ed, #14281f);
+  --warn: light-dark(#93651b, #e8bc6a);
+  --warn-soft: light-dark(#f8efdc, #2b2315);
+  --informal: light-dark(#667080, #8b95a6);
+  --informal-soft: light-dark(#f0efeb, #1e242d);
+  --proof: light-dark(#4d5a6c, #9aa7b8);
+  --selection: light-dark(rgb(47 74 109 / 0.17), rgb(122 162 247 / 0.25));
+
+  --type-serif:
+    "New Computer Modern Book", "New Computer Modern", "Latin Modern Roman", Georgia, serif;
+  --type-math: "New Computer Modern Book", "Latin Modern Roman", Georgia, serif;
+  --type-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --type-mono:
+    "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --reader-font-size: 1.1875rem;
+
+  /* One header on every route; a fixed height keeps the chrome from moving between pages. */
+  --header-h: 3.5rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-serif: var(--type-serif);
+  --font-math: var(--type-math);
+  --font-sans: var(--type-sans);
+  --font-mono: var(--type-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-informal: var(--informal);
+  --color-informal-soft: var(--informal-soft);
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--type-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--selection);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.6rem;
+    inset-inline-start: 0.6rem;
+    z-index: 100;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.4rem;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-160%);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}

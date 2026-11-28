@@ -1,0 +1,267 @@
+:root {
+  --motion-feedback: 120ms;
+  --motion-fade: 160ms;
+  --motion-exit: 140ms;
+  --motion-dismiss: 180ms;
+  --motion-settle-quick: 220ms;
+  --motion-settle: 260ms;
+  --motion-settle-panel: 320ms;
+  /* CAMediaTimingFunction: easeOut, easeIn, easeInEaseOut. */
+  --motion-decelerate: cubic-bezier(0, 0, 0.58, 1);
+  --motion-accelerate: cubic-bezier(0.42, 0, 1, 1);
+  --motion-standard: cubic-bezier(0.42, 0, 0.58, 1);
+  --motion-control-colors:
+    background-color var(--motion-feedback) var(--motion-standard),
+    border-color var(--motion-feedback) var(--motion-standard),
+    color var(--motion-feedback) var(--motion-standard);
+  --spring-smooth: cubic-bezier(0.14, 0, 0, 1);
+  --spring-snappy: cubic-bezier(0.16, 0, 0, 1.18);
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    /* SwiftUI Spring.value from rest: smooth and snappy (extraBounce: 0.05),
+       sampled through 1.45× and 1.4× perceptual duration; snap the last stop to 1. */
+    --spring-smooth: linear(
+      0,
+      0.077,
+      0.2316,
+      0.3966,
+      0.5437,
+      0.664,
+      0.7573,
+      0.8273,
+      0.8786,
+      0.9155,
+      0.9416,
+      0.9599,
+      0.9727,
+      0.9814,
+      0.9875,
+      0.9916,
+      0.9943,
+      0.9962,
+      0.9975,
+      0.9983,
+      1
+    );
+    --spring-snappy: linear(
+      0,
+      0.0763,
+      0.2404,
+      0.4253,
+      0.5954,
+      0.7348,
+      0.8401,
+      0.914,
+      0.9623,
+      0.9914,
+      1.0069,
+      1.0137,
+      1.0152,
+      1.0138,
+      1.0113,
+      1.0085,
+      1.0059,
+      1.0038,
+      1.0023,
+      1.0012,
+      1
+    );
+  }
+}
+
+.hovercard[data-positioned="false"],
+.token-tooltip[data-positioned="false"] {
+  visibility: hidden;
+}
+
+.hovercard[data-placement^="top"] {
+  --anchored-from: 0 4px;
+}
+
+.hovercard[data-placement^="left"] {
+  --anchored-from: 4px 0;
+}
+
+.hovercard[data-placement^="right"] {
+  --anchored-from: -4px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  .reader-scroll {
+    scroll-behavior: smooth;
+  }
+
+  :where(.modal) {
+    --modal-hidden-opacity: 0;
+    --modal-offset: translateY(10px) scale(0.975);
+  }
+
+  .modal[open] {
+    transition:
+      opacity var(--motion-fade) var(--motion-decelerate),
+      transform var(--modal-enter-time, var(--motion-settle))
+      var(--modal-enter-spring, var(--spring-snappy));
+  }
+
+  .modal[open]::backdrop {
+    opacity: 1;
+    transition: opacity var(--motion-fade) var(--motion-decelerate);
+  }
+
+  @starting-style {
+    .modal[open] {
+      opacity: var(--modal-hidden-opacity);
+      transform: var(--modal-offset);
+    }
+
+    .modal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .modal[open][data-closing] {
+    opacity: var(--modal-hidden-opacity);
+    transform: var(--modal-offset);
+    pointer-events: none;
+    transition:
+      opacity var(--motion-exit) var(--motion-accelerate),
+      transform var(--modal-exit-time, var(--motion-dismiss)) var(--spring-smooth);
+  }
+
+  .modal[open][data-closing]::backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-exit) var(--motion-accelerate);
+  }
+
+  .page-enter,
+  .pane-enter,
+  .reader-nav-panel:not([hidden]) > :is(.toc-scroll, .outline-scroll),
+  .decl-meta[open] .decl-meta-body {
+    animation: surface-in var(--motion-fade) var(--motion-decelerate);
+  }
+
+  .hovercard[data-positioned="true"],
+  .theme-menu:popover-open {
+    animation:
+      feedback-in var(--motion-fade) var(--motion-decelerate),
+      anchored-in var(--motion-settle-quick) var(--spring-smooth);
+  }
+
+  .token-tooltip[data-positioned="true"],
+  .reading-surface .env-anchor[data-copied="true"]::after {
+    animation: feedback-in var(--motion-feedback) var(--motion-decelerate);
+  }
+
+  :where(
+    .nav-link,
+    .icon-button,
+    .header-tool,
+    .btn,
+    .tool-button,
+    .toc-part-head,
+    .toc-page,
+    .outline-link,
+    .search-tab,
+    .search-result,
+    .theme-menu-option,
+    .radio-card,
+    .segmented button,
+    .decl-list-item,
+    .hovercard-close,
+    .hovercard-action,
+    .chapter-nav a,
+    .book-contents-list a,
+    .book-ref,
+    .data-table tbody td,
+    .blueprint-tab
+  ) {
+    transition: var(--motion-control-colors);
+  }
+
+  :where(.icon-button, .header-tool, .btn, .tool-button) {
+    transition:
+      var(--motion-control-colors),
+      scale var(--control-spring, var(--motion-settle-quick) var(--spring-snappy));
+  }
+
+  :where(.icon-button, .header-tool, .btn, .tool-button):not(:disabled):active {
+    --control-spring: var(--motion-feedback) var(--spring-smooth);
+    scale: 0.96;
+  }
+
+  .graph-node-dot,
+  .graph-edge {
+    transition: stroke var(--motion-feedback) var(--motion-standard);
+  }
+
+  .reader-separator,
+  .reader-separator::before {
+    transition:
+      background-color var(--motion-feedback) var(--motion-standard),
+      opacity var(--motion-feedback) var(--motion-decelerate);
+  }
+
+  .reading-surface .env-anchor {
+    transition: opacity var(--motion-feedback) var(--motion-decelerate);
+  }
+
+  .toc-chevron,
+  .decl-meta-chevron {
+    transition: rotate var(--motion-settle) var(--spring-snappy);
+  }
+
+  .toc-scroll:not([data-filtering]) .toc-disclosure {
+    transition: grid-template-rows var(--motion-settle) var(--spring-smooth);
+  }
+
+  /* Declarative light-dismiss stays native. Older browsers keep the entry animation above. */
+  @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+    .theme-menu {
+      opacity: 0;
+      translate: 0 -4px;
+      transition:
+        opacity var(--motion-exit) var(--motion-accelerate),
+        translate var(--motion-dismiss) var(--spring-smooth),
+        display var(--motion-dismiss) allow-discrete,
+        overlay var(--motion-dismiss) allow-discrete;
+    }
+
+    .theme-menu:popover-open {
+      opacity: 1;
+      translate: none;
+      animation: none;
+      transition:
+        opacity var(--motion-fade) var(--motion-decelerate),
+        translate var(--motion-settle-quick) var(--spring-smooth);
+    }
+
+    @starting-style {
+      .theme-menu:popover-open {
+        opacity: 0;
+        translate: 0 -4px;
+      }
+    }
+  }
+}
+
+@keyframes surface-in {
+  from {
+    opacity: 0.65;
+  }
+}
+
+@keyframes anchored-in {
+  from {
+    translate: var(--anchored-from, 0 -4px);
+  }
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,71 @@
+/* ------------------------------------------------------------------ */
+/* Math typography (build-time MathJax v4 CHTML)                      */
+/* ------------------------------------------------------------------ */
+
+mjx-container[jax="CHTML"] {
+  color: inherit;
+  text-indent: 0;
+}
+
+mjx-container[jax="CHTML"][display="true"] {
+  margin-block: 1.05em;
+  padding-block: 0.12em;
+}
+
+/* Defer layout/paint/tile allocation for off-screen reading blocks so long
+   MathJax chapters keep WebKit/Blink memory and first-paint cost bounded. */
+.reading-surface > :is(.env, .env-proof, .env-solution) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 12rem;
+}
+
+.reading-surface
+  > :is(
+    p,
+    ul,
+    ol,
+    dl,
+    blockquote,
+    .reading-math-wrap,
+    .reading-table-wrap,
+    pre,
+    figure,
+    .diagram,
+    .lean-snippet
+  ) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 4rem;
+}
+
+/* Only promote overflowing display equations into scroll containers; most fit
+   the column and need no composited scroll backing layer. */
+.reading-surface .reading-math-wrap {
+  max-inline-size: 100%;
+  margin-block: 1.05em;
+  overflow-x: clip;
+}
+
+.reading-surface .reading-math-wrap.is-overflowing {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.reading-surface .reading-math-inner {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+.reading-surface .reading-math-wrap mjx-container[display="true"] {
+  margin-block: 0;
+}
+
+.reading-surface .reading-inline-math-wrap {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  vertical-align: middle;
+  padding-block: 0.14em;
+}

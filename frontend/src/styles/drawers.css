@@ -1,0 +1,149 @@
+/* ------------------------------------------------------------------ */
+/* Drawers + reader settings                                           */
+/* ------------------------------------------------------------------ */
+
+dialog.drawer {
+  --modal-offset: translateX(100%);
+  --modal-hidden-opacity: 1;
+  --modal-enter-time: var(--motion-settle-panel);
+  --modal-enter-spring: var(--spring-smooth);
+  --modal-exit-time: 220ms;
+
+  position: fixed;
+  inset-block: 0;
+  inset-inline: auto 0;
+  margin: 0;
+  inline-size: min(24rem, 92vw);
+  max-inline-size: 92vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: -24px 0 60px -30px rgb(0 0 0 / 0.45);
+}
+
+dialog.drawer[data-side="left"] {
+  --modal-offset: translateX(-100%);
+
+  inset-inline: 0 auto;
+  border-inline: 0 1px solid var(--line-strong);
+  box-shadow: 24px 0 60px -30px rgb(0 0 0 / 0.45);
+}
+
+dialog.drawer::backdrop {
+  background: rgb(10 13 18 / 0.28);
+}
+
+.drawer-inner {
+  display: flex;
+  block-size: 100%;
+  flex-direction: column;
+}
+
+.drawer-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.drawer-head h2 {
+  flex: 1 1 auto;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.drawer-body {
+  min-block-size: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+dialog.settings-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: min(28rem, calc(100vw - 1.5rem));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 90px -30px rgb(0 0 0 / 0.55);
+}
+
+dialog.settings-dialog::backdrop {
+  background: rgb(10 13 18 / 0.4);
+  backdrop-filter: blur(3px);
+}
+
+.settings-body {
+  display: grid;
+  gap: 1.1rem;
+  padding: 0.9rem 1rem 1.1rem;
+}
+
+.settings-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.settings-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.settings-label output {
+  color: var(--ink-muted);
+  font-family: var(--type-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+}
+
+.font-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.font-stepper input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--accent);
+}
+
+.radio-cards {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.radio-card {
+  flex: 1 1 0;
+  padding: 0.4rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.radio-card:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.radio-card:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

@@ -1,0 +1,171 @@
+/* ------------------------------------------------------------------ */
+/* Graph                                                               */
+/* ------------------------------------------------------------------ */
+
+.graph-shell {
+  position: relative;
+  block-size: min(64vh, 42rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background:
+    radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--line-strong) 55%, transparent) 1px,
+      transparent 0
+    )
+    0 0 / 22px 22px,
+    var(--surface);
+  touch-action: none;
+}
+
+.graph-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: grab;
+}
+
+.graph-svg[data-panning="true"] {
+  cursor: grabbing;
+}
+
+.graph-node {
+  cursor: pointer;
+}
+
+.graph-node:focus-visible {
+  outline: none;
+}
+
+.graph-node-dot {
+  stroke: var(--canvas);
+  stroke-width: 2;
+}
+
+.graph-node:hover .graph-node-dot {
+  stroke: var(--ink);
+}
+
+.graph-node:focus-visible .graph-node-dot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.graph-node-hit {
+  stroke: none;
+  pointer-events: all;
+}
+
+.graph-node text {
+  fill: var(--ink-soft);
+  font-family: var(--type-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.graph-node[data-selected="true"] .graph-node-dot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.graph-node[data-connected="true"] .graph-node-dot {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.graph-node[data-selected="true"] text,
+.graph-node[data-connected="true"] text {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.graph-node[data-status="verified"] .graph-node-dot {
+  fill: var(--ok);
+}
+
+.graph-node[data-status="stated"] .graph-node-dot {
+  fill: var(--warn);
+}
+
+.graph-node[data-status="informal"] .graph-node-dot {
+  fill: var(--informal);
+}
+
+.graph-edge {
+  stroke: color-mix(in oklab, var(--line-strong) 78%, transparent);
+  stroke-width: 1.15;
+  fill: none;
+}
+
+.graph-edge[data-highlighted="true"] {
+  stroke: var(--accent);
+  stroke-width: 1.85;
+}
+
+.graph-controls {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border: 1px solid var(--line);
+  border-radius: 0.42rem;
+  background: var(--surface);
+}
+
+.graph-legend {
+  position: absolute;
+  inset-block-end: 0.55rem;
+  inset-inline-start: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+}
+
+.graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.graph-node-card {
+  position: absolute;
+  inset-block-end: 0.55rem;
+  inset-inline-end: 0.55rem;
+  z-index: 2;
+  max-inline-size: min(21rem, calc(100% - 1.1rem));
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  box-shadow: 0 10px 26px -16px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+.graph-node-card[data-pinned="true"] {
+  pointer-events: auto;
+}
+
+.graph-detail {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--surface);
+}

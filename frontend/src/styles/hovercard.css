@@ -1,0 +1,179 @@
+/* ------------------------------------------------------------------ */
+/* Hovercard                                                           */
+/* ------------------------------------------------------------------ */
+
+.hovercard {
+  z-index: 70;
+  display: flex;
+  inline-size: max-content;
+  max-inline-size: min(32rem, calc(100vw - 1.5rem));
+  max-block-size: min(26rem, 65dvh);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 0.35rem 1.3rem rgb(0 0 0 / 0.14);
+  color: var(--ink);
+}
+
+.hovercard-header {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.05rem 0.45rem;
+  padding: 0.65rem 2.7rem 0.6rem 0.9rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.hovercard-kind,
+.hovercard-number {
+  color: var(--ink-muted);
+  font-family: var(--type-sans);
+  font-size: 0.73rem;
+}
+
+.hovercard-title {
+  flex-basis: 100%;
+  min-inline-size: 0;
+  color: var(--ink);
+  font-family: var(--type-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.hovercard-close {
+  position: absolute;
+  inset-block-start: 0.32rem;
+  inset-inline-end: 0.32rem;
+  display: grid;
+  inline-size: 2rem;
+  block-size: 2rem;
+  place-items: center;
+  color: var(--ink-muted);
+}
+
+.hovercard-close:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.hovercard-preview {
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--type-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.hovercard-preview .env {
+  margin: 0;
+}
+
+:is(.hovercard-preview, .hovercard-preview .env) > :first-child {
+  margin-block-start: 0;
+}
+
+:is(.hovercard-preview, .hovercard-preview .env) > :last-child {
+  margin-block-end: 0;
+}
+
+.hovercard-preview :is(h1, h2, h3, h4) {
+  border: 0;
+  font-size: 0.98em;
+  line-height: 1.35;
+}
+
+.hovercard-preview :is(ul, ol) {
+  margin-block: 0.4em;
+  padding-inline-start: 1.3em;
+}
+
+.hovercard-preview .env-proof,
+.hovercard-preview .env-solution {
+  margin-block: 0.4em;
+  padding: 0.3em 0 0.3em 0.6em;
+  border: 0;
+  border-inline-start: 2px solid var(--line);
+  background: transparent;
+}
+
+.hovercard-preview pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  font-size: 0.72em;
+}
+
+.hovercard-preview table {
+  max-inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+
+.hovercard-preview :is(th, td) {
+  padding: 0.2em 0.35em;
+  border-block-end: 1px solid var(--line);
+}
+
+.hovercard-preview mjx-container[display="true"] {
+  margin-block: 0.5em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.hovercard-preview :is(h2, h3, h4, h5, h6) {
+  margin-block: 0 0.35em;
+  border: 0;
+  font-size: 0.95em;
+}
+
+.hovercard-preview p {
+  margin-block: 0.4em;
+}
+
+.hovercard-preview mjx-container[jax="CHTML"] {
+  font-size: 1em;
+}
+
+.hovercard-preview img {
+  max-inline-size: 100%;
+}
+
+.hovercard-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 1rem;
+  padding: 0.35rem 0.9rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.hovercard-action {
+  display: inline-flex;
+  min-block-size: 2rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.79rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.hovercard-action:hover {
+  color: var(--accent-strong);
+}
+
+.hovercard-loading {
+  display: grid;
+  min-block-size: 7rem;
+  place-content: center;
+  color: var(--ink-muted);
+  font-family: var(--type-sans);
+  font-size: 0.72rem;
+}

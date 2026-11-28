@@ -1,0 +1,348 @@
+/* ------------------------------------------------------------------ */
+/* Theorem / definition / proof environments                           */
+/* ------------------------------------------------------------------ */
+
+.reading-surface .env {
+  --env-accent: var(--accent);
+  position: relative;
+  min-inline-size: 0;
+  margin-block: 1.75em;
+  padding: 0.64em 0 0.7em clamp(0.65em, 2.5vw, 1.05em);
+  border-inline-start: 2px solid color-mix(in oklab, var(--env-accent) 43%, var(--line));
+  scroll-margin-block-start: calc(var(--header-h) + 1rem);
+}
+
+@media (min-width: 64rem) {
+  .reading-surface :is(h1, h2, h3, h4, h5, h6),
+  .reading-surface .env {
+    scroll-margin-block-start: 1.75rem;
+  }
+}
+
+.reading-surface .env > :first-child {
+  margin-block-start: 0;
+}
+
+.reading-surface .env > :last-child {
+  margin-block-end: 0;
+}
+
+.reading-surface .env > :is(h2, h3, h4, h5, h6),
+.reading-surface .env .env-title {
+  margin-block: 0 0.5em;
+  padding-block-end: 0;
+  border: 0;
+  font-size: 1.01em;
+  font-weight: 650;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* Synthesized heading row: title on the left, Lean badge on the right. */
+.reading-surface .env-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7em;
+  margin-block-end: 0.45em;
+}
+
+.reading-surface .env-head > .env-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin-block: 0;
+}
+
+.reading-surface .env-label {
+  color: var(--ink);
+  font-weight: 680;
+  letter-spacing: -0.005em;
+}
+
+.reading-surface .env-kind {
+  color: var(--env-kind-ink, color-mix(in oklab, var(--env-accent) 78%, var(--ink)));
+}
+
+.reading-surface .env-sep {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.reading-surface .env-subtitle {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-weight: 460;
+}
+
+.reading-surface .env-title-code,
+.inline-title-code {
+  padding: 0.06em 0.28em;
+  border: 1px solid var(--line);
+  border-radius: 0.25em;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--type-mono);
+  font-size: 0.85em;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* The permalink only surfaces on hover or keyboard focus. */
+.reading-surface .env-anchor {
+  position: relative;
+  margin-inline-start: 0.45em;
+  color: var(--env-accent);
+  font-family: var(--type-mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0;
+}
+
+.reading-surface .env-head:hover .env-anchor,
+.reading-surface .env-title:hover .env-anchor,
+.reading-surface .env-title:focus-within .env-anchor,
+.reading-surface .env-anchor:focus-visible {
+  opacity: 0.7;
+}
+
+.reading-surface .env-anchor:hover {
+  opacity: 1;
+}
+
+.reading-surface .env-anchor[data-copied="true"] {
+  opacity: 1;
+}
+
+.reading-surface .env-anchor[data-copied="true"]::after {
+  content: "copied";
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.15rem);
+  inset-inline-end: 0;
+  padding: 0.06em 0.32em;
+  border-radius: 0.25em;
+  background: var(--surface);
+  color: var(--ok);
+  font-family: var(--type-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.reading-surface .env[data-kind="definition"] {
+  --env-accent: light-dark(#3f6b5a, #79c9a5);
+}
+
+.reading-surface .env[data-kind="example"] {
+  --env-accent: light-dark(#5b5a8f, #a9a6ef);
+}
+
+.reading-surface .env[data-kind="exercise"] {
+  --env-accent: var(--warn);
+}
+
+.reading-surface .env[data-kind="remark"] {
+  --env-accent: var(--ink-muted);
+}
+
+.reading-surface .env[data-kind="key-idea"] {
+  --env-accent: light-dark(#8a6a1f, #e6c46a);
+}
+
+.reading-surface .env[data-kind="prerequisites"],
+.reading-surface .env[data-kind="recall"] {
+  --env-accent: var(--line-strong);
+  /* The rule colour is too faint for text; the kind name takes muted ink instead. */
+  --env-kind-ink: var(--ink-muted);
+  border-inline-start-style: dashed;
+  font-size: 0.94em;
+}
+
+.reading-surface .env[data-kind="reference-note"] {
+  --env-accent: var(--line-strong);
+  --env-kind-ink: var(--ink-muted);
+  font-size: 0.9em;
+}
+
+.reading-surface .env:target {
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+
+.reading-surface .env-proof {
+  margin-block: 1.15em 1.75em;
+  padding: 0.15em 0 0.18em clamp(0.65em, 2.5vw, 1.05em);
+  border-inline-start: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.reading-surface .env-proof > :first-child {
+  margin-block-start: 0;
+}
+
+.reading-surface .env-proof .env-title,
+.reading-surface .env-proof > :is(h2, h3, h4, h5, h6) {
+  margin-block: 0 0.4em;
+  color: var(--proof);
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 560;
+  line-height: 1.45;
+}
+
+.reading-surface .env-proof::after {
+  content: "□";
+  display: block;
+  margin-block-start: 0.3em;
+  color: var(--proof);
+  font-family: var(--type-math);
+  font-size: 0.92em;
+  line-height: 1;
+  text-align: end;
+  opacity: 0.72;
+}
+
+.reading-surface .env-solution {
+  margin-block: 1.2em;
+  padding: 0.8em 1em;
+  border: 1px solid var(--line);
+  border-radius: 0.4em;
+  background: var(--surface);
+}
+
+.reading-surface .env-solution > :first-child {
+  margin-block-start: 0;
+}
+
+.reading-surface .env-solution > :last-child {
+  margin-block-end: 0;
+}
+
+.reading-surface .env-toolbar {
+  flex: none;
+}
+
+.lean-source-action {
+  display: inline-flex;
+  min-block-size: 1.75rem;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--accent);
+  font-family: var(--type-sans);
+  font-size: 0.76rem;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 0.17em;
+  white-space: nowrap;
+}
+
+.lean-source-action:hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.lean-source-action-glyph {
+  font-family: var(--type-mono);
+}
+
+/* Inline Lean hooks */
+.reading-surface .lean-inline-ref {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15em;
+  margin-inline: 0.1em;
+  padding: 0 0.28em;
+  border: 1px solid color-mix(in oklab, var(--accent) 24%, transparent);
+  border-radius: 0.28em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--type-sans);
+  font-size: 0.72em;
+  font-weight: 550;
+  line-height: 1.5;
+  vertical-align: 0.08em;
+}
+
+.reading-surface .lean-inline-ref:hover {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent-soft) 70%, var(--accent) 12%);
+}
+
+.reading-surface .lean-snippet {
+  margin-block: 1.35em;
+  border-block: 1px solid var(--line);
+}
+
+.reading-surface .lean-snippet > pre {
+  margin: 0;
+  padding: 0.72em clamp(0.55em, 2vw, 1em);
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.79em;
+  line-height: 1.55;
+}
+
+.reading-surface .lean-snippet > pre code {
+  font-size: 1em;
+}
+
+.reading-surface .lean-snippet-header,
+.reading-surface .lean-caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.05rem 0.85rem;
+  padding: 0.15rem clamp(0.45rem, 2cqi, 0.8rem);
+  background: var(--surface-2);
+}
+
+.reading-surface .lean-snippet-header {
+  border-block-end: 1px solid var(--line);
+}
+
+.reading-surface .lean-snippet-meta {
+  min-inline-size: 0;
+  flex: 1 1 12rem;
+  color: var(--ink-muted);
+  font-family: var(--type-mono);
+  font-size: 0.73rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.reading-surface .lean-source-caption {
+  margin-block: 1em;
+  color: var(--ink-muted);
+  font-family: var(--type-sans);
+  font-size: 0.74em;
+}
+
+.reading-surface .lean-caption-bar {
+  border-block: 1px solid var(--line);
+}
+
+.reading-surface .lean-caption-bar .lean-source-action {
+  margin-inline-start: auto;
+}
+
+.reading-surface .proof-tree {
+  margin-block: 1.6em;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Diagram adaptation: diagrams are authored on paper-white; invert only the
+   pixels, then rotate hue so accent colors survive. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .reading-surface .diagram img {
+    filter: invert(0.93) hue-rotate(180deg) saturate(0.82) brightness(1.02);
+  }
+}
+
+:root[data-theme="dark"] .reading-surface .diagram img {
+  filter: invert(0.93) hue-rotate(180deg) saturate(0.82) brightness(1.02);
+}

@@ -1,0 +1,23 @@
+[package]
+name = "notes-core"
+description = "Shared data contracts, path validation and search index for the math notes site"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "notes_core"
+
+[dependencies]
+percent-encoding.workspace = true
+serde.workspace = true
+tantivy.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
