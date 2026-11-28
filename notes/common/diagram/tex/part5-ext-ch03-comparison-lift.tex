@@ -1,0 +1,10 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzcd}[row sep=3.6em, column sep=4.2em]
+  {P_{i}} \arrow[rr, "{d_{i}}"] \arrow[d, "{\exists f_{i}}"', dashed] \arrow[dr, "{u_{i}}"'] &  & {P_{i-1}} \arrow[d, "{f_{i-1}}"] \\
+  {P'_{i}} \arrow[r, two heads, "{q'_{i}}"] \arrow[rr, bend right=26, "{d'_{i}}"'] & {Z_{i-1}(P'_{*})} \arrow[r, hook] & {P'_{i-1}}
+\end{tikzcd}
+\end{document}

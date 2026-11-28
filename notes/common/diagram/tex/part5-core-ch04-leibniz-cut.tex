@@ -1,0 +1,32 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[
+  x=1.55cm,
+  spine/.style={line width=.5pt, draw=black!60},
+  face/.style={line width=.7pt},
+  cut/.style={line width=.6pt, dash pattern=on 2pt off 1.4pt}
+]
+  \newcommand{\cupcutrow}[5]{%
+    \node[anchor=base west, inner xsep=0pt] at (0,1.16) {$#2$};
+    \draw[spine] (0,0) -- (3,0);
+    \foreach \i in {0,...,3} {
+      \fill (\i,0) circle[radius=1.5pt];
+      \node[below=2pt, font=\small] at (\i,0) {$v_{\i}$};
+    }
+    \draw[face] (0,.27) -- (0,.40) -- node[above=2pt] {$#3$}
+      ([xshift=-3pt]#1,.40) -- ([xshift=-3pt]#1,.27);
+    \draw[face] ([xshift=3pt]#1,.27) -- ([xshift=3pt]#1,.40)
+      -- node[above=2pt] {$#4$} (3,.40) -- (3,.27);
+    \draw[cut] (#1,.12) -- (#1,.58);
+    \node[anchor=base west, font=\small] at (3.34,.26) {$v_{#1}$ dropped:};
+    \node[anchor=base west] at (3.34,-.23) {$#5\varphi[v_0,v_1]\,\psi[v_2,v_3]$};
+  }
+  \cupcutrow{2}{(\delta\varphi \smile \psi)(\sigma)}
+    {\delta\varphi[v_0,v_1,v_2]}{\psi[v_2,v_3]}{+}
+  \begin{scope}[yshift=-2.08cm]
+    \cupcutrow{1}{-(\varphi \smile \delta\psi)(\sigma)}
+      {\varphi[v_0,v_1]}{\delta\psi[v_1,v_2,v_3]}{-}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

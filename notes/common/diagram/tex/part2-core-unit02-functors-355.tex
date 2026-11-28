@@ -1,0 +1,15 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzcd}[row sep=3.8em, column sep=5.6em, cells={nodes={inner sep=4pt}}]
+  C
+    \arrow[r, bend right=12, "F"']
+    \arrow[d, start anchor=south east, end anchor=north east, "1_C"]
+    \arrow[d, start anchor=south west, end anchor=north west, bend right=14, "G \circ F"']
+  & D
+    \arrow[l, bend right=12, "G"']
+    \arrow[d, start anchor=south west, end anchor=north west, "1_D"']
+    \arrow[d, start anchor=south east, end anchor=north east, bend left=14, "F \circ G"] \\
+  C & D
+\end{tikzcd}
+\end{document}

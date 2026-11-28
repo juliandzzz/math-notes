@@ -1,0 +1,13 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzcd}[row sep=1.75em, column sep=13em]
+  {\text{\textbf{Signature} }L = (F, R, a)} \arrow[d, "{f \in F\text{ applied to variables}}"'] \\
+  {\text{\textbf{Terms} }x \text{ or } f(t_{1}, \dots, t_{n})} \arrow[d, "{\text{a term occurs \textbf{inside}}}"'] \\
+  {\text{\textbf{Atomic formulas} }s = t \text{ or } R(t_{1}, \dots, t_{k})} \arrow[d, "{\text{close under connectives}}"'] \\
+  {\text{\textbf{Formulas} }\lnot, \land, \lor, \to, \forall x, \exists x} \arrow[d, "{\text{no free variable}}"'] \\
+  {\text{\textbf{Sentences} }\mathrm{fv}(\varphi) = \emptyset}
+\end{tikzcd}
+\end{document}

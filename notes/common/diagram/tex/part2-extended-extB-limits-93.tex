@@ -1,0 +1,10 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzcd}[row sep=2.6em, column sep=4.2em]
+  {P} \arrow[d, "{p_{j}}"] \arrow[dr, "{p_{k}}"] \arrow[rr, "{G}"] &  & {G P} \arrow[d, "{G p_{j}}"] \arrow[dr, "{G p_{k}}"] &  \\
+  {D j} \arrow[r, "{D f}"] & {D k} & {G (D j)} \arrow[r, "{G (D f)}"] & {G (D k)}
+\end{tikzcd}
+\end{document}

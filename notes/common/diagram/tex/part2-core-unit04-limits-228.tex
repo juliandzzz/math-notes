@@ -1,0 +1,11 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzcd}[row sep=4em, column sep=6em]
+  {Q} \arrow[drr, bend left=20, "{h}"] \arrow[ddr, bend right=20, "{k}"'] \arrow[dr, "{\exists! u}", dashed] &  &  \\
+   & {P} \arrow[r, "{p_{1}}"] \arrow[d, "{p_{2}}"] & {X} \arrow[d, "{f}"] \\
+   & {Y} \arrow[r, "{g}"] & {Z}
+\end{tikzcd}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[
+  v/.style={circle, draw=black!41, line width=0.75pt, inner sep=4pt,
+            minimum size=15pt, font=\normalsize},
+  va/.style={v, fill={rgb,255:red,220;green,236;blue,246},
+             draw={rgb,255:red,57;green,123;blue,154}, line width=1pt},
+  vb/.style={v, fill={rgb,255:red,250;green,231;blue,213},
+             draw={rgb,255:red,193;green,123;blue,50}, line width=1pt},
+  e/.style={line width=0.55pt, draw=black!27},
+  x=2.0cm, y=1.0cm]
+  \node[va] (a1) at (0,-0) {$a_1$};
+  \node[va] (a2) at (0,-1) {$a_2$};
+  \node[va] (a3) at (0,-2) {$a_3$};
+  \node[vb] (b1) at (1,-0) {$b_1$};
+  \node[vb] (b2) at (1,-1) {$b_2$};
+  \node[v]  (b3) at (1,-2) {$b_3$};
+  \draw[e] (a1) -- (b1);
+  \draw[e] (a1) -- (b2);
+  \draw[e] (a2) -- (b1);
+  \draw[e] (a2) -- (b2);
+  \draw[e] (a3) -- (b1);
+  \draw[e] (a3) -- (b2);
+\end{tikzpicture}
+\end{document}

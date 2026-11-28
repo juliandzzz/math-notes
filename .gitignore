@@ -1,0 +1,15 @@
+.lake/
+build/
+.DS_Store
+
+# Reference PDFs are local reading copies; provenance lives in textbook/README.md.
+textbook/**/*.pdf
+.vscode/
+tinymist.lock
+
+# Web site build outputs.
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/public/static/mathjax-fonts/

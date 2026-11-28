@@ -1,0 +1,20 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzpicture}[
+  functor/.style={/tikz/commutative diagrams/rightarrow},
+  transformation/.style={/tikz/commutative diagrams/Rightarrow, shorten <=3pt, shorten >=3pt}
+]
+  \node at (-.30,0) {$\mathrm{C}$};
+  \node at (4.65,0) {$\mathrm{D}$};
+  % The arc parameters are linear in x, so the two 2-cells stay vertical.
+  \draw[functor] (0,.17) .. controls (1.45,1.17) and (2.90,1.17) .. (4.35,.17)
+    node[pos=.42, above=2pt] {$H$} coordinate[pos=.65] (H);
+  \draw[functor] (0,0) -- (4.35,0)
+    node[pos=.42, above=2pt] {$G$} coordinate[pos=.65] (G);
+  \draw[functor] (0,-.17) .. controls (1.45,-1.17) and (2.90,-1.17) .. (4.35,-.17)
+    node[pos=.42, below=2pt] {$F$} coordinate[pos=.65] (F);
+  \draw[transformation] (F) -- node[right=2pt] {$\alpha$} (G);
+  \draw[transformation] (G) -- node[right=2pt] {$\beta$} (H);
+\end{tikzpicture}
+\end{document}

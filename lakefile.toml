@@ -1,0 +1,160 @@
+name = "math"
+version = "0.1.0"
+srcDir = "lean"
+defaultTargets = ["Foundations", "Categories", "LogicAndComputation", "AlgebraAndRepresentation", "TopologyAndHomology", "RealAnalysis", "ComplexHarmonicAnalysis", "DifferentialEquations", "DifferentialGeometry", "AlgebraicGeometryAndNumberTheory", "ProbabilityStatistics", "DiscreteMathematics", "NumericalAnalysis", "Optimization", "AsymptoticMethods", "TheoreticalComputerScience", "WebMeta", "Tools"]
+
+# Reuse the existing local mathlib checkout (and its compiled artifacts).
+# The checkout is expected beside this repository at ../lean/mathlib4, so the
+# path stays valid across machines with different home directories.
+[[require]]
+name = "mathlib"
+path = "../lean/mathlib4"
+
+# Reuse the existing local cslib checkout (and its compiled artifacts).
+[[require]]
+name = "cslib"
+path = "../lean/cslib"
+
+# Reuse local v4.35.0 community formalizations (pinned to the same ../lean/mathlib4).
+[[require]]
+name = "FLT"
+path = "../lean/FLT"
+
+[[require]]
+name = "jordan_pick"
+path = "../lean/jordan_pick"
+
+[[require]]
+name = "Foundation"
+path = "../lean/Foundation"
+
+
+[[require]]
+name = "kolmogorov_extension4"
+path = "../lean/kolmogorov_extension4"
+
+[[require]]
+name = "BrownianMotion"
+path = "../lean/brownian-motion"
+
+[[require]]
+name = "MathFin"
+path = "../lean/formal-mathfin"
+# The curriculum libraries capture proof-browser data during their normal build.
+# Load WebMeta’s native symbols before initializing the renderer plugin.
+[[lean_lib]]
+name = "Foundations"
+globs = ["Foundations.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "Categories"
+globs = ["Categories.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "LogicAndComputation"
+globs = ["LogicAndComputation.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "AlgebraAndRepresentation"
+globs = ["AlgebraAndRepresentation.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "TopologyAndHomology"
+globs = ["TopologyAndHomology.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "RealAnalysis"
+globs = ["RealAnalysis.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "ComplexHarmonicAnalysis"
+globs = ["ComplexHarmonicAnalysis.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "DifferentialEquations"
+globs = ["DifferentialEquations.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "DifferentialGeometry"
+globs = ["DifferentialGeometry.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "AlgebraicGeometryAndNumberTheory"
+globs = ["AlgebraicGeometryAndNumberTheory.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "ProbabilityStatistics"
+globs = ["ProbabilityStatistics.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "DiscreteMathematics"
+globs = ["DiscreteMathematics.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "NumericalAnalysis"
+globs = ["NumericalAnalysis.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "Optimization"
+globs = ["Optimization.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "AsymptoticMethods"
+globs = ["AsymptoticMethods.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "TheoreticalComputerScience"
+globs = ["TheoreticalComputerScience.*"]
+dynlibs = ["WebMeta:shared"]
+plugins = ["Tools.ProofCapture:shared"]
+
+[[lean_lib]]
+name = "WebMeta"
+roots = ["WebMeta"]
+
+[[lean_lib]]
+name = "Tools.ProofCapture"
+globs = ["Tools.ProofCapture", "Tools.ProofRender", "Tools.CaptureStore"]
+
+[[lean_lib]]
+name = "Tools"
+roots = []
+globs = ["Tools.BlueprintIndex"]
+
+# Assemble website data from library build captures, or read compiled Blueprint
+# badges. The metadata importer runs module initializers through the interpreter.
+[[lean_exe]]
+name = "lean_extract"
+root = "Tools.LeanExtract"
+supportInterpreter = true
+needs = ["Foundations", "Categories", "LogicAndComputation", "AlgebraAndRepresentation", "TopologyAndHomology", "RealAnalysis", "ComplexHarmonicAnalysis", "DifferentialEquations", "DifferentialGeometry", "AlgebraicGeometryAndNumberTheory", "ProbabilityStatistics", "DiscreteMathematics", "NumericalAnalysis", "Optimization", "AsymptoticMethods", "TheoreticalComputerScience", "WebMeta"]

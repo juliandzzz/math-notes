@@ -1,0 +1,10 @@
+\documentclass[border=2pt,11pt]{standalone}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzcd}[row sep=5em, column sep=12em]
+  {P} \arrow[r, "{\operatorname{Limits.pullback.fst} f g}"] \arrow[d, "{\operatorname{Limits.pullback.snd} f g}"] & {A} \arrow[d, "{f}"] \\
+  {B} \arrow[r, "{g}"] & {C}
+\end{tikzcd}
+\end{document}
